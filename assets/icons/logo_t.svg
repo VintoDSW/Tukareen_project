@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <circle cx="18" cy="18" r="17.75" fill="#FFA831" stroke="#EE8F0F" stroke-width="0.5"/>
+  <circle cx="17.9999" cy="18.0008" r="15.1786" fill="url(#paint0_linear_7858_468)" stroke="#FDBD4D" stroke-width="0.5"/>
+  <g filter="url(#filter0_dd_7858_468)">
+    <path d="M13.0759 6.11972C14.6382 5.4768 16.3108 5.14489 18.0002 5.14258C19.6845 5.14258 21.3559 5.47687 22.9245 6.11972C24.4802 6.76258 25.8945 7.71401 27.0902 8.90972C28.2859 10.1054 29.2374 11.5197 29.8802 13.0754C30.5231 14.644 30.8574 16.3154 30.8574 17.9997C30.8574 21.4069 29.5074 24.6854 27.0902 27.0897C25.8977 28.2852 24.4808 29.2334 22.9209 29.8798C21.361 30.5263 19.6888 30.8583 18.0002 30.8569C16.3108 30.8546 14.6382 30.5226 13.0759 29.8797C11.5173 29.2328 10.1017 28.2847 8.91021 27.0897C7.71475 25.8972 6.76658 24.4803 6.12011 22.9204C5.47364 21.3605 5.14161 19.6883 5.14307 17.9997C5.14307 14.5926 6.49307 11.314 8.91021 8.90972C10.1059 7.71401 11.5202 6.76258 13.0759 6.11972ZM18.0002 25.4997H20.1431L20.1431 20.1426L20.1431 14.7854H24.4288L24.4288 12.6426L24.4288 10.4997H18.0002H11.5716V14.7854H15.8574V25.4997H18.0002Z" fill="#FDE194"/>
+  </g>
+  <defs>
+    <filter id="filter0_dd_7858_468" x="4.20557" y="4.51758" width="27.5894" height="27.5898" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="0.3125"/>
+      <feGaussianBlur stdDeviation="0.46875"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_7858_468"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset/>
+      <feGaussianBlur stdDeviation="0.3125"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.039 0"/>
+      <feBlend mode="normal" in2="effect1_dropShadow_7858_468" result="effect2_dropShadow_7858_468"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_7858_468" result="shape"/>
+    </filter>
+    <linearGradient id="paint0_linear_7858_468" x1="30.5356" y1="26.6794" x2="4.22435" y2="11.3886" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FEC258"/>
+      <stop offset="0.493004" stop-color="#F8AA1E"/>
+      <stop offset="0.978599" stop-color="#FEC258"/>
+    </linearGradient>
+  </defs>
+</svg>
