@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../presentation/widgets/tukareen_background.dart';
+import '../../../data/user_profile_data.dart';
 
 class TukareenKonfirmasiTransferScreen extends StatefulWidget {
   final String recipientName;
@@ -385,7 +386,14 @@ class _TukareenKonfirmasiTransferScreenState
         height: 52,
         child: ElevatedButton(
           onPressed: () {
-            _showSuccessDialog(context);
+            int amount = int.tryParse(widget.pointAmount.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+            if (UserProfileData.instance.deductPoints(amount)) {
+              _showSuccessDialog(context);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Point tidak mencukupi untuk transfer!')),
+              );
+            }
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF7743DB),

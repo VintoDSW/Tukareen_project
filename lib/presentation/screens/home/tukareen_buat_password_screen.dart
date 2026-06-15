@@ -3,11 +3,25 @@ import 'package:tukareen_app/presentation/widgets/tukareen_background.dart';
 import 'package:tukareen_app/presentation/widgets/splash_loading_screen.dart';
 import 'package:tukareen_app/presentation/screens/pengguna_terdaftar/pengguna_terdaftar_home_screen.dart';
 import 'package:tukareen_app/presentation/widgets/tukareen_error_dialog.dart';
+import 'package:tukareen_app/data/user_profile_data.dart';
 
 class TukareenBuatPasswordScreen extends StatefulWidget {
   final String? userName;
   final String? profileImagePath;
-  const TukareenBuatPasswordScreen({super.key, this.userName, this.profileImagePath});
+  final String? email;
+  final String? phone;
+  final String? gender;
+  final String? birthDate;
+  
+  const TukareenBuatPasswordScreen({
+    super.key, 
+    this.userName, 
+    this.profileImagePath,
+    this.email,
+    this.phone,
+    this.gender,
+    this.birthDate,
+  });
 
   @override
   State<TukareenBuatPasswordScreen> createState() =>
@@ -218,6 +232,16 @@ class _TukareenBuatPasswordScreenState
                           return;
                         }
 
+                        UserProfileData.instance.updateProfile(
+                          name: widget.userName,
+                          email: widget.email,
+                          phone: widget.phone,
+                          gender: widget.gender,
+                          birthDate: widget.birthDate,
+                          password: _passwordController.text,
+                          imagePath: widget.profileImagePath,
+                        );
+
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
@@ -226,6 +250,7 @@ class _TukareenBuatPasswordScreenState
                                 userName: widget.userName,
                                 profileImagePath: widget.profileImagePath,
                                 showRegisterSuccess: true,
+                                showPromoPopup: true,
                               ),
                               message: 'Mempersiapkan beranda Anda...',
                             ),

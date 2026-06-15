@@ -108,7 +108,8 @@ flutter:
     - assets/images/logo_white_tukareen.png
     - assets/images/kupon_gift_daily.png
     - assets/images/user_baskara.png
-
+    - assets/images/login_img.png
+    - assets/images/big_popup_promo.png
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

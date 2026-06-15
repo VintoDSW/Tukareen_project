@@ -13,7 +13,7 @@ class TukareenPenggunaTerdaftarRiwayatScreen extends StatefulWidget {
 class _TukareenPenggunaTerdaftarRiwayatScreenState extends State<TukareenPenggunaTerdaftarRiwayatScreen> {
   int _selectedFilter = 0;
 
-  final List<String> _filters = ['Semua', 'Point', 'Kupon', 'Ajak Teman'];
+  final List<String> _filters = ['Semua', 'Kupon', 'Ajak Teman'];
 
   // Data riwayat
   final List<Map<String, dynamic>> _allRiwayat = [

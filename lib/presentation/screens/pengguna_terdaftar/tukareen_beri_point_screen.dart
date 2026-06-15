@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../presentation/widgets/tukareen_background.dart';
+import '../../../data/user_profile_data.dart';
 import 'tukareen_konfirmasi_transfer_screen.dart';
 
 class TukareenBeriPointScreen extends StatefulWidget {
@@ -97,9 +98,12 @@ class _TukareenBeriPointScreenState extends State<TukareenBeriPointScreen> {
   }
 
   Widget _buildPointCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
+    return ListenableBuilder(
+      listenable: UserProfileData.instance,
+      builder: (context, _) {
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: const LinearGradient(
@@ -135,9 +139,9 @@ class _TukareenBeriPointScreenState extends State<TukareenBeriPointScreen> {
                 height: 32,
               ),
               const SizedBox(width: 12),
-              const Text(
-                '100',
-                style: TextStyle(
+              Text(
+                '${UserProfileData.instance.points}',
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
@@ -147,6 +151,8 @@ class _TukareenBeriPointScreenState extends State<TukareenBeriPointScreen> {
           ),
         ],
       ),
+    );
+      }
     );
   }
 
@@ -195,34 +201,58 @@ class _TukareenBeriPointScreenState extends State<TukareenBeriPointScreen> {
   }
 
   Widget _buildRecipientInput() {
-    bool hasError = _showValidationErrors && _recipientController.text.trim().isEmpty;
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: hasError ? Colors.red : Colors.grey.shade200),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+    bool isEmptyError = _showValidationErrors && _recipientController.text.trim().isEmpty;
+    bool isNotFoundError = _showValidationErrors && !isEmptyError && _recipientController.text.trim().toLowerCase() != 'baskara';
+    bool hasError = isEmptyError || isNotFoundError;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: hasError ? Colors.red : Colors.grey.shade200),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.02),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: TextField(
-        controller: _recipientController,
-        onChanged: (value) {
-          if (_showValidationErrors) {
-            setState(() {});
-          }
-        },
-        decoration: InputDecoration(
-          hintText: 'Nama Pengguna atau ID Pengguna',
-          hintStyle: TextStyle(color: hasError ? Colors.red : Colors.grey, fontSize: 14),
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: TextField(
+            controller: _recipientController,
+            onChanged: (value) {
+              if (_showValidationErrors) {
+                setState(() {});
+              }
+            },
+            decoration: InputDecoration(
+              hintText: 'Nama Pengguna atau ID Pengguna',
+              hintStyle: TextStyle(color: hasError ? Colors.red : Colors.grey, fontSize: 14),
+              border: InputBorder.none,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            ),
+          ),
         ),
-      ),
+        if (isEmptyError)
+          const Padding(
+            padding: EdgeInsets.only(top: 8, left: 4),
+            child: Text(
+              'Isi dengan benar',
+              style: TextStyle(color: Colors.red, fontSize: 12),
+            ),
+          ),
+        if (isNotFoundError)
+          const Padding(
+            padding: EdgeInsets.only(top: 8, left: 4),
+            child: Text(
+              'Pengguna tidak ditemukan',
+              style: TextStyle(color: Colors.red, fontSize: 12),
+            ),
+          ),
+      ],
     );
   }
 
@@ -430,12 +460,15 @@ class _TukareenBeriPointScreenState extends State<TukareenBeriPointScreen> {
           onPressed: () {
             bool isRecipientEmpty = _recipientController.text.trim().isEmpty;
             bool isPointEmpty = _pointController.text.trim().isEmpty || _pointController.text.trim() == '0';
+            bool isRecipientInvalid = !isRecipientEmpty && _recipientController.text.trim().toLowerCase() != 'baskara';
             
-            if (isRecipientEmpty || isPointEmpty) {
+            if (isRecipientEmpty || isPointEmpty || isRecipientInvalid) {
               setState(() {
                 _showValidationErrors = true;
               });
-              _showValidationDialog(context);
+              if (isRecipientEmpty || isPointEmpty) {
+                _showValidationDialog(context);
+              }
             } else {
               _showConfirmationBottomSheet(context);
             }

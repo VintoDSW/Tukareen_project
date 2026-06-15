@@ -12,6 +12,7 @@ class UserProfileData extends ChangeNotifier {
   String phone = '0812345678910';
   String password = '********';
   String? imagePath;
+  int points = 100; // Saldo awal points
 
   void updateProfile({
     String? name,
@@ -29,6 +30,20 @@ class UserProfileData extends ChangeNotifier {
     if (gender != null) this.gender = gender;
     if (birthDate != null) this.birthDate = birthDate;
     if (imagePath != null) this.imagePath = imagePath;
+    notifyListeners();
+  }
+
+  bool deductPoints(int amount) {
+    if (points >= amount) {
+      points -= amount;
+      notifyListeners();
+      return true;
+    }
+    return false;
+  }
+
+  void addPoints(int amount) {
+    points += amount;
     notifyListeners();
   }
 }

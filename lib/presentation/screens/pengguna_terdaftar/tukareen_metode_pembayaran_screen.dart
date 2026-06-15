@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../widgets/tukareen_background.dart';
+import '../../../data/user_profile_data.dart';
 
 class TukareenMetodePembayaranScreen extends StatelessWidget {
   const TukareenMetodePembayaranScreen({super.key});
@@ -76,11 +77,11 @@ class TukareenMetodePembayaranScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              const Text(
                                 'Poin Tukareen',
                                 style: TextStyle(
                                   fontSize: 16,
@@ -88,14 +89,19 @@ class TukareenMetodePembayaranScreen extends StatelessWidget {
                                   color: Color(0xFF111827),
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              Text(
-                                'Poin Tukareen Kamu Sekarang : 100\nDapatkan point tukareen melalui pembelian kupon di aplikasi Tukareen',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xFF4B5563),
-                                  height: 1.5,
-                                ),
+                              const SizedBox(height: 4),
+                              ListenableBuilder(
+                                listenable: UserProfileData.instance,
+                                builder: (context, _) {
+                                  return Text(
+                                    'Poin Tukareen Kamu Sekarang : ${UserProfileData.instance.points}\nDapatkan point tukareen melalui pembelian kupon di aplikasi Tukareen',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF4B5563),
+                                      height: 1.5,
+                                    ),
+                                  );
+                                }
                               ),
                             ],
                           ),

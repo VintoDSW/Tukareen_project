@@ -5,6 +5,7 @@ import 'package:tukareen_app/presentation/widgets/splash_loading_screen.dart';
 import 'package:tukareen_app/presentation/screens/pengguna_terdaftar/pengguna_terdaftar_home_screen.dart';
 import 'package:tukareen_app/presentation/widgets/tukareen_error_dialog.dart';
 import 'package:tukareen_app/presentation/screens/home/tukareen_forgot_password_screen.dart';
+import 'package:tukareen_app/data/user_profile_data.dart';
 
 class TukareenLoginScreen extends StatefulWidget {
   const TukareenLoginScreen({super.key});
@@ -212,11 +213,20 @@ class _TukareenLoginScreenState extends State<TukareenLoginScreen> {
                           showTukareenErrorDialog(context);
                           return;
                         }
+
+                        UserProfileData.instance.updateProfile(
+                          email: _emailController.text.trim(),
+                          password: _passwordController.text,
+                        );
+
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
                             builder: (context) => const SplashLoadingScreen(
-                              destination: TukareenPenggunaTerdaftarHomeScreen(showRegisterSuccess: false),
+                              destination: TukareenPenggunaTerdaftarHomeScreen(
+                                showRegisterSuccess: false,
+                                showPromoPopup: true,
+                              ),
                               message: 'Sedang masuk...',
                             ),
                           ),
@@ -295,7 +305,10 @@ class _TukareenLoginScreenState extends State<TukareenLoginScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => const SplashLoadingScreen(
-                                destination: TukareenPenggunaTerdaftarHomeScreen(showRegisterSuccess: false),
+                                destination: TukareenPenggunaTerdaftarHomeScreen(
+                                  showRegisterSuccess: false,
+                                  showPromoPopup: true,
+                                ),
                                 message: 'Menghubungkan ke Google...',
                               ),
                             ),

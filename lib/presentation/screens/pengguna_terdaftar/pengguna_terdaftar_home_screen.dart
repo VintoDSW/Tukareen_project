@@ -13,6 +13,7 @@ import 'tukareen_pengguna_terdaftar_cart_screen.dart';
 import '../../../presentation/widgets/tukareen_bottom_nav.dart';
 import '../../../presentation/widgets/tukareen_register_success_dialog.dart';
 import '../../../presentation/widgets/tukareen_promo_popup.dart';
+import '../../../presentation/widgets/tukareen_big_promo_dialog.dart';
 import 'pengguna_terdaftar_merchant_screen.dart';
 import 'pengguna_terdaftar_kupon_screen.dart';
 import 'pengguna_terdaftar_riwayat_screen.dart';
@@ -30,11 +31,13 @@ class TukareenPenggunaTerdaftarHomeScreen extends StatefulWidget {
   final String? userName;
   final String? profileImagePath;
   final bool showRegisterSuccess;
+  final bool showPromoPopup;
   const TukareenPenggunaTerdaftarHomeScreen({
     super.key,
     this.userName,
     this.profileImagePath,
     this.showRegisterSuccess = false,
+    this.showPromoPopup = false,
   });
 
   @override
@@ -59,6 +62,15 @@ class _TukareenPenggunaTerdaftarHomeScreenState
     if (widget.showRegisterSuccess) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showTukareenRegisterSuccessDialog(context);
+        if (widget.showPromoPopup) {
+          Future.delayed(const Duration(seconds: 2), () {
+            if (mounted) showTukareenBigPromoDialog(context);
+          });
+        }
+      });
+    } else if (widget.showPromoPopup) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showTukareenBigPromoDialog(context);
       });
     }
   }
@@ -377,8 +389,12 @@ class _TukareenPenggunaTerdaftarHomeScreenState
   }
 
   Widget _buildPointsCard(double screenWidth) {
-    return Container(
-      width: double.infinity,
+    return ListenableBuilder(
+      listenable: UserProfileData.instance,
+      builder: (context, _) {
+        final profile = UserProfileData.instance;
+        return Container(
+          width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 18, 16, 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
@@ -421,7 +437,7 @@ class _TukareenPenggunaTerdaftarHomeScreenState
                     ),
                     const SizedBox(width: 12),
                     Text(
-                      '100',
+                      '${profile.points}',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: screenWidth > 400 ? 42 : 32,
@@ -476,6 +492,8 @@ class _TukareenPenggunaTerdaftarHomeScreenState
           ),
         ],
       ),
+    );
+      }
     );
   }
 

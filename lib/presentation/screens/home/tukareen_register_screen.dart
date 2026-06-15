@@ -373,6 +373,10 @@ class _TukareenRegisterScreenState extends State<TukareenRegisterScreen> {
                           MaterialPageRoute(
                             builder: (context) => TukareenBuatPasswordScreen(
                               userName: _nameController.text.trim(),
+                              email: _emailController.text.trim(),
+                              phone: _phoneController.text.trim(),
+                              gender: _selectedGender,
+                              birthDate: _dateController.text,
                               profileImagePath: _pickedImage?.path,
                             ),
                           ),

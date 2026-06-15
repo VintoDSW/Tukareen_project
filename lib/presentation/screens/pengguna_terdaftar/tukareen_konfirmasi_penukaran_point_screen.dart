@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../presentation/widgets/tukareen_background.dart';
+import '../../../data/user_profile_data.dart';
 
 class TukareenKonfirmasiPenukaranPointScreen extends StatelessWidget {
   final int totalPointRequired;
@@ -101,20 +102,30 @@ class TukareenKonfirmasiPenukaranPointScreen extends StatelessWidget {
                                 const SizedBox(height: 16),
                                 const _DashedDivider(),
                                 const SizedBox(height: 16),
-                                _buildDetailRow('Point Anda', '100 Points', isValueBold: true),
-                                const SizedBox(height: 12),
-                                _buildDetailRow(
-                                  'Dibutuhkan',
-                                  '- ${totalPointRequired.toString().replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), '.')} Points',
-                                  isValueBold: true,
-                                ),
-                                const SizedBox(height: 16),
-                                const _DashedDivider(),
-                                const SizedBox(height: 16),
-                                _buildDetailRow(
-                                  'Sisa Point Anda',
-                                  '${(100 - totalPointRequired).toString().replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), '.')} Points',
-                                  isValueBold: true,
+                                ListenableBuilder(
+                                  listenable: UserProfileData.instance,
+                                  builder: (context, _) {
+                                    final points = UserProfileData.instance.points;
+                                    return Column(
+                                      children: [
+                                        _buildDetailRow('Point Anda', '$points Points', isValueBold: true),
+                                        const SizedBox(height: 12),
+                                        _buildDetailRow(
+                                          'Dibutuhkan',
+                                          '- ${totalPointRequired.toString().replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), '.')} Points',
+                                          isValueBold: true,
+                                        ),
+                                        const SizedBox(height: 16),
+                                        const _DashedDivider(),
+                                        const SizedBox(height: 16),
+                                        _buildDetailRow(
+                                          'Sisa Point Anda',
+                                          '${(points - totalPointRequired).toString().replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), '.')} Points',
+                                          isValueBold: true,
+                                        ),
+                                      ],
+                                    );
+                                  }
                                 ),
                               ],
                             ),
@@ -149,7 +160,17 @@ class TukareenKonfirmasiPenukaranPointScreen extends StatelessWidget {
                               Expanded(
                                 child: ElevatedButton(
                                   onPressed: () {
-                                    // Implement point exchange
+                                    if (UserProfileData.instance.deductPoints(totalPointRequired)) {
+                                      // Sukses, kembali ke beranda atau notif
+                                      Navigator.of(context).popUntil((route) => route.isFirst);
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Penukaran Kupon Berhasil!')),
+                                      );
+                                    } else {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Point tidak mencukupi!')),
+                                      );
+                                    }
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFF6C33DB),

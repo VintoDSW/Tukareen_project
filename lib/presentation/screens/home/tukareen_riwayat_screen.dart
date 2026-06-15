@@ -12,7 +12,7 @@ class TukareenRiwayatScreen extends StatefulWidget {
 class _TukareenRiwayatScreenState extends State<TukareenRiwayatScreen> {
   int _selectedFilter = 0;
 
-  final List<String> _filters = ['Semua', 'Point', 'Kupon', 'Ajak Teman'];
+  final List<String> _filters = ['Semua', 'Kupon', 'Ajak Teman'];
 
   // Data riwayat — kosongkan untuk menampilkan empty state
   final List<Map<String, dynamic>> _allRiwayat = [];
